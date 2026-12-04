@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كنز البيت المقفول 🔐</title>
+<style>
+:root{--bg:#14122b;--card:#211e45;--bd:#38336e;--txt:#f4f1ff;--mut:#b9b3e6;--acc:#ffd34e;--accT:#14122b;--ok:#4cd98a;--bad:#ffb86b;--in:#14122b}
+body.night{--bg:#050507;--card:#0d0d12;--bd:#23232c;--txt:#a8a49a;--mut:#6f6b62;--acc:#b8893a;--accT:#050507;--ok:#3d9d6a;--bad:#b3763a;--in:#050507}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.6}
+body.night{filter:brightness(.85)}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:27px;margin:6px 0;text-align:center}
+h2{font-size:20px;margin:6px 0}h3{margin:10px 0 4px}
+.sub{text-align:center;color:var(--mut);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0}
+button{font:inherit;border:0;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;color:var(--accT);background:var(--acc)}
+button.sec{background:var(--bd);color:var(--txt)}
+button.big{width:100%;font-size:18px;padding:14px}
+button:disabled{opacity:.4}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:17px;padding:11px;border-radius:12px;border:2px solid var(--bd);background:var(--in);color:var(--txt);text-align:center;margin:3px 0}
+textarea{text-align:right;min-height:80px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.seg button{background:var(--bd);color:var(--txt)}.seg button.on{background:var(--acc);color:var(--accT)}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;gap:8px}
+.top button{padding:6px 12px;font-size:14px}
+#timer{font-size:52px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:2px;line-height:1.1}
+#timer.low{color:#ff6b6b}
+.stats{display:flex;justify-content:space-around;text-align:center;font-size:14px;color:var(--mut)}
+.stats b{display:block;font-size:20px;color:var(--txt)}
+.code{display:flex;gap:8px;justify-content:center;direction:ltr;margin:6px 0}
+.code span{width:50px;height:62px;border-radius:12px;background:var(--in);border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:var(--mut)}
+.code span.open{border-color:var(--ok);color:var(--ok)}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.room{background:var(--in);border:2px solid var(--bd);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px;color:var(--txt);cursor:pointer}
+.room b{display:block;font-size:20px}
+.room.done{border-color:var(--ok);opacity:.75}.room.cur{outline:3px solid var(--acc)}
+.puz{white-space:pre-wrap;font-size:18px;background:var(--in);border-radius:12px;padding:12px;margin:8px 0;text-align:center}
+.msg{min-height:28px;text-align:center;font-weight:700;margin:6px 0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hint{background:var(--bd);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}
+.roles{background:var(--bd);border-radius:10px;padding:6px 10px;font-size:14px;text-align:center}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700}
+.pcard{border:3px dashed #333;background:#fff;color:#111;border-radius:14px;padding:16px;margin:10px 0;text-align:center;page-break-inside:avoid}
+.pcard .n{font-size:14px;color:#555}.pcard .r{font-size:13px;color:#a33;margin:4px 0}
+.pcard .t{font-size:21px;white-space:pre-wrap;margin-top:6px}
+.hp{display:flex;gap:6px;align-items:center;margin:2px 0 14px}.hp label{white-space:nowrap;font-size:13px;color:var(--mut)}.hp input{font-size:14px;padding:7px}
+.win{text-align:center}.win .big2{font-size:64px}
+.tbl{width:100%;border-collapse:collapse}.tbl td{padding:4px 8px;border-bottom:1px solid var(--bd)}
+.note{font-size:14px;color:var(--mut)}
+.story{font-size:18px;line-height:1.9;text-align:center}
+#printonly{display:none}
+.rolebox{display:grid;grid-template-columns:1fr;gap:6px;margin:6px 0}
+.rolebox div{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;font-size:14px}
+.rolebox b{color:var(--acc)}
+select{font:inherit;font-size:15px;padding:8px;border-radius:10px;border:2px solid var(--bd);background:var(--in);color:var(--txt);width:100%}
+.bonus{border:2px dashed var(--acc);border-radius:12px;padding:10px;margin:10px 0}
+.svgbox{background:#f4f1ff;border-radius:12px;display:flex;justify-content:center;padding:6px;margin:8px 0}
+.mir{transform:scaleX(-1);font-size:40px;font-weight:800;text-align:center;margin:10px 0}
+.xw{direction:ltr;display:flex;flex-direction:column;gap:3px;align-items:center;margin:8px 0}
+.xw div{display:flex;gap:3px}.xw span{width:34px;height:34px;border:2px solid var(--bd);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.xw span.k{background:var(--acc);border-color:var(--acc)}
+.sheet{color:#111;page-break-before:always;font-size:15px;direction:rtl}.sheet h2{color:#111}.sheet table{border-collapse:collapse;width:100%}.sheet td,.sheet th{border:1px solid #888;padding:4px 6px;text-align:right}
+
+@media print{body{background:#fff;filter:none}.wrap>*:not(#printonly){display:none!important}#printonly{display:block}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="s-setup">
+ <div class="top"><span></span><button class="sec" id="b-night">🌙 وضع ليلي</button></div>
+ <h1>🔐 كنز البيت المقفول</h1>
+ <div class="sub">الموقع هو مدير اللعبة. 5 ألغاز، 5 أرقام، وكود واحد.</div>
+ <div class="card story">فيه كنز العيلة مقفول في صندوق في مكان في البيت. لازم تفتحوه قبل ما الوقت يخلص. الكود متقسم على 5 كروت متخبيين، وكل كارت لغزه مش سهل. ومعاهم تحديات بونص مجنونة 😈</div>
+ <div class="card">
+  <h2>🎲 اللعبة الحالية</h2>
+  <div id="gameinfo"></div>
+  <button class="big" id="b-new">🎲 لعبة جديدة بألغاز مختلفة</button>
+  <div class="msg" id="newmsg"></div>
+ </div>
+ <div class="card">
+  <h2>الصعوبة</h2>
+  <div class="row seg" id="seg"><button data-v="hard" class="on">صعب 😈 (الأساسي)</button><button data-v="easy">أسهل (تدريب)</button></div>
+  <h2 style="margin-top:12px">الوقت</h2>
+  <div class="row seg" id="tseg"><button data-m="30">30 د</button><button data-m="45" class="on">45 د</button><button data-m="60">60 د</button></div>
+  <p class="note">التلميح بياخد 3 دقايق (اتنين بالكتير لكل لغز، ومجموع محدود). كل إجابة غلط بتاخد دقيقة. كل بونص بيرجّع دقيقتين.</p>
+ </div>
+ <div class="card">
+  <h2>الفريق والأدوار 🎭</h2>
+  <input type="text" id="names" placeholder="أسماء اللاعبات بينها فاصلة: نادية، رغد، ...">
+  <div id="rolesel"></div>
+  <div class="rolebox" id="rolejobs"></div>
+ </div>
+ <div class="card">
+  <h2>للمنظِّم: عدّوا حاجات البيت</h2>
+  <p class="note">بعض الألغاز بتستخدم حاجات حقيقية من بيتكم. عدّوا بنفسكم وسجّلوا هنا مرة واحدة:</p>
+  <div class="row"><div>كراسي السفرة<input type="number" id="cC" min="1" max="20"></div><div>مخدات الكنبة<input type="number" id="cK" min="0" max="20"></div></div>
+  <div class="row"><div>شبابيك الصالة<input type="number" id="cW" min="1" max="20"></div><div>أبواب البيت كلها<input type="number" id="cD" min="1" max="30"></div></div>
+  <div class="msg" id="cmsg"></div>
+ </div>
+ <div class="card">
+  <h2>خطوات المنظِّم</h2>
+  <ol><li>دوس "جهّز الكروت" واطبعها أو اكتبها على ورق، وراجع أماكن التخبية المقترحة.</li><li>نفّذ "التجهيزات الخاصة" اللي تحت (لو فيه) واخبّي الكروت 2 إلى 5. الكارت 1 يتسلّم للمحقق في الأول.</li><li>خدوا بالكم: مفيش تسلق ومفيش نار ومفيش حاجة تتكسر.</li><li>بعد ما تخلصوا، دوسوا "العبوا تاني" وهتلاقوا ألغاز تانية وكود جديد.</li></ol>
+  <div class="row"><button class="sec" id="b-cards">جهّز الكروت 🖨️</button><button class="sec" id="b-paper">نسخة ورقية كاملة 📄</button></div>
+  <p class="note">النسخة الورقية: كروت + ورقة إجابات وقواعد، تلعبوا بيها حتى لو الموبايل فصل. اللعبة نفسها كمان شغالة من غير نت.</p>
+ </div>
+ <details class="card" open><summary>🧪 تجهيزات خاصة للعبة دي</summary><div id="specials"></div></details>
+ <details class="card"><summary>✏️ ألغازكم: ضيفوا لغز من عندكم</summary>
+  <p class="note">اللغز بيحل محل كارت من الخمسة في كل الألعاب لحد ما تحذفوه.</p>
+  <input type="number" id="cuSlot" min="1" max="5" placeholder="رقم الكارت (1 إلى 5)">
+  <textarea id="cuText" placeholder="نص اللغز"></textarea>
+  <input type="text" id="cuAns" placeholder="الإجابة (ممكن أكتر من واحدة بينهم فاصلة)">
+  <input type="text" id="cuHint" placeholder="تلميح (اختياري)">
+  <button class="big" id="cuAdd">احفظ اللغز</button>
+  <div class="msg" id="cuMsg"></div><div id="cuList"></div>
+ </details>
+ <details class="card"><summary>🙈 للمنظِّم فقط: الإجابات</summary><div id="answers"></div></details>
+ <button class="big" id="b-start">ابدأ اللعبة ⏱️</button>
+</section>
+
+<section id="s-cards" class="hide">
+ <h1>الكروت 🖨️</h1>
+ <div class="sub">غيّروا الغرفة والمكان ووصف الكارت التالي لو عايزين. المكان مش بيتطبع على الكارت.</div>
+ <div id="cardlist"></div>
+ <div class="card note">قواعد الأمان: متخبّوش حاجة في مكان عالي أو ضيق، ومتفتحوش دواليب مش بتاعتكم، ومتحطوش حاجة جنب نار أو ميّة سخنة أو كهربا.</div>
+ <div class="row"><button class="sec" id="b-back">رجوع</button><button id="b-print">اطبع الكروت 🖨️</button></div>
+</section>
+
+<section id="s-story" class="hide">
+ <h1>📜 المهمة</h1>
+ <div class="card story">فيه كنز العيلة مقفول في صندوق في البيت. الكود السري اتقسم على 5 كروت، وعندكم <b id="stTime">45</b> دقيقة بس.<br><br>كل واحدة ليها دور، والتعاون هو المفتاح.</div>
+ <div class="card"><div class="rolebox" id="rolejobs2"></div></div>
+ <button class="big" id="b-go">يلا نبدأ 🏃</button>
+</section>
+
+<section id="s-game" class="hide">
+ <div class="top"><button class="sec" id="b-music">🔊 صوت</button><button class="sec" id="b-night2">🌙 ليلي</button></div>
+ <div class="card">
+  <div id="timer">45:00</div>
+  <div class="msg" id="timemsg"></div>
+  <div class="stats"><div>تلميحات<b id="stH">0</b></div><div>أخطاء<b id="stM">0</b></div><div>باقي<b id="stL">5</b></div></div>
+ </div>
+ <div class="card"><div style="text-align:center;font-weight:700">الكود السري</div><div class="code" id="code"></div></div>
+ <div class="card"><div style="font-weight:700;margin-bottom:6px">🗺️ خريطة البيت (دوسوا على الكارت اللي معاكم)</div><div class="map" id="map"></div></div>
+ <div class="card hide" id="panel">
+  <h2 id="ptitle"></h2>
+  <div class="roles" id="roles"></div>
+  <div id="audioBox" class="hide"><button class="big sec" id="b-play">▶ شغّلوا الأغنية 🎵</button><p class="note">اسمعوا بهدوء. تقدروا تعيدوها.</p></div>
+  <div id="svgBox" class="svgbox hide"></div>
+  <div class="bonus hide" id="gateBox"></div>
+  <details><summary>لو الكارت ضاع، اعرضوا نص اللغز</summary><div class="puz" id="ptext"></div></details>
+  <input type="text" id="ans" placeholder="اكتبوا الإجابة" autocomplete="off">
+  <div class="row" id="credit"><div>لاقت الكارت<select id="selF"></select></div><div>حلّت<select id="selS"></select></div></div>
+  <div class="msg" id="fb"></div>
+  <div class="row"><button id="b-check">تأكيد ✅</button><button class="sec" id="b-hint">تلميح (-3 د) 💡</button></div>
+  <div id="hints"></div>
+  <div class="bonus" id="bonusBox"></div>
+ </div>
+ <div class="card hide" id="final">
+  <h2>🚪 كل الأرقام اتفتحت!</h2>
+  <p>رتّبوا الأرقام بترتيب الكروت (1 إلى 5) واكتبوا الكود:</p>
+  <input type="text" id="fin" inputmode="numeric" placeholder="؟ ؟ ؟ ؟ ؟" autocomplete="off">
+  <div class="msg" id="finfb"></div>
+  <button class="big" id="b-final">افتحوا الصندوق 🔓</button>
+ </div>
+</section>
+
+<section id="s-win" class="hide win">
+ <div class="big2">🏆</div>
+ <h1>فتحتوا الكنز!</h1>
+ <div class="card">
+  <div class="note">الوقت اللي خدتوه</div>
+  <div id="wtime" style="font-size:44px;font-weight:800;direction:ltr"></div>
+  <div id="wnote" class="msg"></div>
+  <table class="tbl"><tr><td>أحسن وقت للعبة دي (<span id="wbm"></span>)</td><td id="wbest"></td></tr><tr><td>أحسن وقت (<span id="wbm2"></span>)</td><td id="wbest2"></td></tr><tr><td>ألعاب اتحلّت على الجهاز</td><td id="wgames"></td></tr><tr><td>تلميحات</td><td id="whints"></td></tr><tr><td>أخطاء</td><td id="wmist"></td></tr><tr><td>بونص اتحل</td><td id="wbon"></td></tr><tr><td>الصعوبة</td><td id="wmode"></td></tr></table>
+ </div>
+ <div class="card" id="wstats"></div>
+ <p class="note">دوسوا "العبوا تاني" وهتاخدوا 5 ألغاز مختلفة وكود جديد.</p>
+ <button class="big" id="b-again">العبوا تاني 🔁</button>
+</section>
+<section id="printonly"><div id="printcards"></div></section>
+</div>
+
+<div id="timeup" class="hide" style="position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px">
+ <div class="card" style="text-align:center"><h2>⏰ الوقت خلص!</h2><p>تحبوا تكملوا من غير عدّاد وتشوفوا هتخلصوا في قد إيه؟</p>
+ <div class="row"><button id="b-over">كملوا 💪</button><button class="sec" id="b-quit">من الأول</button></div></div>
+</div><script>
+const BON=120,HPEN=180,MPEN=60;
+const AB="ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+const $=id=>document.getElementById(id);
+const ROLES=[["المحقق 🕵️","يقرأ كل كارت بصوت عالي ويلاحظ الدلائل الصغيرة"],["الفاتحة 🔑","تدوّر على الكارت التالي وتفتح الصندوق في الآخر"],["الحاسبة 🧮","تحسب وتفك الشفرات وتجرب الأرقام"],["صاحبة الوقت ⏱️","تراقب الوقت والتلميحات وتكتب الإجابة في الموقع"]];
+let cfg={names:"",roleOf:["","","",""],ov:{},seen:{hard:[],easy:[]},g:null,games:0,C:6,K:3,W:2,D:4,custom:[],night:false,best:{},bestM:{},tmin:45};
+try{const o=JSON.parse(localStorage.getItem("escape.v3")||localStorage.getItem("escape.v2")||"{}");delete o.rooms;delete o.places;delete o.next;Object.assign(cfg,o)}catch(e){}
+function save(){try{localStorage.setItem("escape.v3",JSON.stringify(cfg))}catch(e){}}
+function shift(w,k){return [...w].map(c=>{const i=AB.indexOf(c);return i<0?c:AB[(i+k)%28]}).join("")}
+function atb(w){return [...w].map(c=>{const i=AB.indexOf(c);return i<0?c:AB[27-i]}).join("")}
+const ALPH=[...AB].map((c,i)=>c+(i+1)).join("  ");
+const MEL={
+ elise:[[659,.25],[622,.25],[659,.25],[622,.25],[659,.25],[494,.25],[587,.25],[523,.25],[440,.7]],
+ bday:[[262,.3],[262,.15],[294,.45],[262,.45],[349,.45],[330,.8],[262,.3],[262,.15],[294,.45],[262,.45],[392,.45],[349,.8]],
+ ode:[[330,.4],[330,.4],[349,.4],[392,.4],[392,.4],[349,.4],[330,.4],[294,.4],[262,.4],[262,.4],[294,.4],[330,.4],[330,.6],[294,.2],[294,.8]],
+ twinkle:[[262,.4],[262,.4],[392,.4],[392,.4],[440,.4],[440,.4],[392,.8],[349,.4],[349,.4],[330,.4],[330,.4],[294,.4],[294,.4],[262,.8]],
+ jingle:[[330,.25],[330,.25],[330,.5],[330,.25],[330,.25],[330,.5],[330,.25],[392,.25],[262,.35],[294,.15],[330,.8]]
+};
+const SV=(w,h,b)=>'<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+b+'</svg>';
+const KEY=SV(200,130,'<circle cx="45" cy="65" r="26" fill="none" stroke="#000" stroke-width="14"/><rect x="70" y="58" width="115" height="14" fill="#000"/><rect x="150" y="70" width="12" height="24" fill="#000"/><rect x="170" y="70" width="12" height="16" fill="#000"/>');
+const SCISS=SV(200,150,'<circle cx="40" cy="38" r="22" fill="none" stroke="#000" stroke-width="10"/><circle cx="40" cy="112" r="22" fill="none" stroke="#000" stroke-width="10"/><line x1="58" y1="48" x2="185" y2="96" stroke="#000" stroke-width="12" stroke-linecap="round"/><line x1="58" y1="102" x2="185" y2="54" stroke="#000" stroke-width="12" stroke-linecap="round"/>');
+const MUG=SV(200,150,'<rect x="30" y="35" width="95" height="90" rx="10" fill="#000"/><path d="M125 58 h22 a22 22 0 0 1 0 44 h-22" fill="none" stroke="#000" stroke-width="14"/>');
+const PENCIL=SV(200,150,'<polygon points="25,55 150,55 190,80 150,105 25,105" fill="#000"/>');
+const UMB=SV(200,150,'<path d="M20 80 a80 70 0 0 1 160 0 z" fill="#000"/><rect x="97" y="80" width="6" height="45" fill="#000"/><path d="M100 125 a12 12 0 0 1 -24 0" fill="none" stroke="#000" stroke-width="7"/>');
+const MIR=w=>'<div class="mir" style="color:#000">'+w+'</div>';
+const TY={riddle:"لغز كلمات",cipher:"شفرة",word:"كلمات",obj:"حاجات من البيت",count:"حساب",song:"أغنية",shadow:"ظل",mirror:"مراية",silent:"صمت (مايك)",camera:"كاميرا",act:"تمثيل",ink:"حبر سري",steam:"بخار على المراية",ice:"تلج",book:"كتاب",table:"تحت الترابيزة"};
+const GEN=[
+ {room:"الصالة (الكنبة)",place:"تحت مخدة الكنبة",find:"تحت حاجة بتقعدوا عليها في الصالة"},
+ {room:"المطبخ",place:"جوا درج المطبخ تحت الفوط",find:"جوا درج في المطبخ، تحت حاجة بتنشّفوا بيها"},
+ {room:"أوضة النوم",place:"تحت مخدة السرير",find:"تحت حاجة بتحطوا عليها راسكم وانتوا نايمين"},
+ {room:"المدخل",place:"جوا جيب جاكيت متعلّق قرب الباب (من غير تسلق)",find:"جوا جيب حاجة بتلبسوها وانتوا خارجين، متعلقة قرب الباب"},
+ {room:"السفرة",place:"تحت طبق أو سلة فاكهة على السفرة",find:"تحت حاجة بتتحط عليها الفاكهة أو الأكل على السفرة"},
+ {room:"أوضة المذاكرة",place:"جوا شنطة ضهر",find:"جوا شنطة بتتشال على الضهر"},
+ {room:"الصالة (الرف)",place:"ورا علبة أو برواز على رف واطي",find:"ورا حاجة على رف واطي في الصالة"}
+];
+/* ---------- puzzle bank ---------- */
+const BANK=[
+/* ===== hard ===== */
+{id:"h-comb",lv:"hard",ty:"riddle",t:"فيّا أسنان كتير ومبعضش، وبتسرّحوا بيا شعركم.\nاعدّوا حروف اسمي (من غير ال التعريف)، اضربوها في 2 وضيفوا 2.\nإجابتكم رقم.",a:["8"],h:["الحاجة دي بتسرّحوا بيها الشعر","اسمها 3 حروف، أولها م وآخرها ط"]},
+{id:"h-sponge",lv:"hard",ty:"riddle",t:"أنا مليان ثقوب، ومع كده بشيل ميّة كتير.\nبتغسلوا بيا الأطباق.\nأنا إيه؟",a:["اسفنجه","سفنجه","اسفنجة","ليفه"],h:["موجودة جنب حوض المطبخ","أول حرف: ا"]},
+{id:"h-hole",lv:"hard",ty:"riddle",t:"كل ما تاخدوا مني أكتر، بكبر أكتر.\nأنا إيه؟",a:["حفره","حفرة","الحفره"],h:["بتتعمل في الأرض","أول حرف: ح"]},
+{id:"h-piano",lv:"hard",ty:"riddle",t:"ليا مفاتيح كتير وعمري ما فتحت باب.\nلما بتضغطوا عليا بيطلع صوت حلو.\nأنا إيه؟",a:["بيانو","اورج","اورغ","كيبورد"],h:["آلة موسيقية","أبيض وأسود"]},
+{id:"h-cloud",lv:"hard",ty:"riddle",t:"بمشي من غير رجلين، وببكي من غير عينين، وبغطّي الشمس.\nأنا إيه؟",a:["سحابه","سحابة","غيمه","غيمة","غيم"],h:["بتشوفوها في السما","لما تبكي بتشتي"]},
+{id:"h-towel",lv:"hard",ty:"riddle",t:"كل ما نشّفت بيا حاجة، أنا اللي بتبلّ.\nأنا إيه؟",a:["فوطه","فوطة","منشفه","منشفة","بشكير"],h:["بتنشّفوا بيها وشكم","بتتعلّق في الحمام"]},
+{id:"h-c1",lv:"hard",ty:"cipher",t:"كل حرف في الكلمة دي اتزحزح لقدّام 3 حروف في الأبجدية (بيلف من الآخر للأول). رجّعوه 3 لورا:\n\n"+shift("شباك",3)+"\n\n"+ALPH,a:["شباك"],h:["ارجعوا بكل حرف 3 حروف لورا","الكلمة ليها نور بيدخل منها"]},
+{id:"h-c2",lv:"hard",ty:"cipher",t:"كل حرف في الكلمة دي اتزحزح لقدّام 5 حروف في الأبجدية (بيلف من الآخر للأول). رجّعوه 5 لورا:\n\n"+shift("مطبخ",5)+"\n\n"+ALPH,a:["مطبخ"],h:["ارجعوا بكل حرف 5 حروف لورا","أوضة فيها أكل"]},
+{id:"h-dep",lv:"hard",ty:"cipher",dep:1,t:"",f:p=>{const k=p||10;return {t:"محتاجين الرقم السري اللي طلع من الكارت اللي قبل ده (لو الرقم 0 اعتبروه 10).\nكل حرف في الكلمة دي اتزحزح لقدّام بالرقم ده في الأبجدية (بيلف من الآخر للأول).\n\n"+shift("سجاد",k)+"\n\n"+ALPH,a:["سجاد"]}},h:["الرقم هو الرقم السري للكارت اللي قبله","ارجعوا بكل حرف بالرقم ده لورا"]},
+{id:"h-num",lv:"hard",ty:"cipher",t:"الأرقام دي حروف حسب ترتيبها في الأبجدية. فكّوها واكتبوا الكلمة:\n\n"+[..."كتاب"].map(c=>AB.indexOf(c)+1).join(" - ")+"\n\n"+ALPH,a:["كتاب"],h:["الرقم 1 هو حرف ا","الكلمة فيها صفحات"]},
+{id:"h-atb",lv:"hard",ty:"cipher",t:"الشفرة العكسية: أول حرف في الأبجدية بيتبدّل بآخر حرف، وتاني حرف بقبل الأخير، وهكذا. فكّوها:\n\n"+atb("كرسي")+"\n\n"+ALPH,a:["كرسي"],h:["ا يبقى ي، وب يبقى و","بتقعدوا عليه"]},
+{id:"h-ana",lv:"hard",ty:"word",t:"رتّبوا الحروف دي تطلع حاجة بتنضّفوا بيها أسنانكم:\n\nا   ش   ر   ه   ف",a:["فرشاه","فرشاة"],h:["الكلمة بتبدأ بحرف ف","فرشة الـ..."]},
+{id:"h-obj1",lv:"hard",ty:"obj",t:"",f:()=>({t:"الباحثة تعدّ كراسي السفرة، والحاسبة تعدّ مخدات الكنبة.\nاضربوا الكراسي في 2 واطرحوا منها المخدات.\nإجابتكم رقم.",a:[String(cfg.C*2-cfg.K)]}),a:[],h:["عدّوا الكراسي حوالين السفرة بس","الكراسي × 2 ثم − المخدات"]},
+{id:"h-obj2",lv:"hard",ty:"obj",t:"",f:()=>({t:"عدّوا شبابيك الصالة واضربوا العدد في 3، وبعدين ضيفوا عليه عدد أبواب البيت كلها.\nإجابتكم رقم.",a:[String(cfg.W*3+cfg.D)]}),a:[],h:["شبابيك الصالة بس","الشبابيك × 3 + الأبواب"]},
+{id:"h-m1",lv:"hard",ty:"count",t:"اجمعوا: عدد أيام الأسبوع + عدد أصابع إيد واحدة + عدد أضلاع المربع.\nإجابتكم رقم.",a:["16"],h:["7 + 5 + ؟","المربع ضلوعه 4"]},
+{id:"h-seq",lv:"hard",ty:"count",t:"كمّلوا السلسلة:\n\n2 - 4 - 8 - 16 - ؟\n\nإجابتكم رقم.",a:["32"],h:["كل رقم ضعف اللي قبله","16 × 2"]},
+{id:"h-m2",lv:"hard",ty:"count",t:"فيه رقم لو ضربتوه في 3 وطرحتوا 4 يطلع 23.\nإيه الرقم؟",a:["9"],h:["23 + 4 = ؟","اقسموا على 3"]},
+{id:"h-elise",lv:"hard",ty:"song",t:"🎵 افتحوا الموقع واضغطوا شغّل الأغنية.\nمقطوعة كلاسيكية مشهورة جدًا لبيتهوفن. اكتبوا اسمها.",a:["للاليز","الياليز","فورإليز","فوراليز","furelise","الىاليز","الي اليز"],mel:"elise",h:["الاسم فيه اسم بنت","بيبدأ بـ 'للـ' أو 'فور'"]},
+{id:"h-ode",lv:"hard",ty:"song",t:"🎵 اضغطوا شغّل الأغنية.\nلحن مشهور لبيتهوفن برضه، اسمه بيتكلم عن إحساس حلو. اكتبوا اسمه (بالإنجليزي أو العربي).",a:["نشيدالفرح","نشيدالبهجه","نشيد الفرح","odetojoy","اودتوجوي","اودتوجوى"],mel:"ode",h:["الاسم 'نشيد ...'","بالإنجليزي: Ode to ..."]},
+{id:"h-twinkle",lv:"hard",ty:"song",t:"🎵 اضغطوا شغّل الأغنية.\nأغنية أطفال مشهورة جدًا عن حاجة بتلمع في السما بالليل. اكتبوا اسمها.",a:["twinkletwinklelittlestar","twinkletwinkle","twinkle","نجمهنجمه","نجمه","نجمه صغيره","توينكل","توينكلتوينكل"],mel:"twinkle",h:["بتلمع بالليل","Twinkle ..."]},
+{id:"h-jingle",lv:"hard",ty:"song",t:"🎵 اضغطوا شغّل الأغنية.\nأغنية الكريسماس المشهورة اللي فيها أجراس. اكتبوا اسمها (بالإنجليزي أو العربي).",a:["jinglebells","جينجلبيلز","جنجلبيلز","jingle","جينجل"],mel:"jingle",h:["فيها كلمة أجراس بالإنجليزي","Jingle ..."]},
+{id:"h-sh1",lv:"hard",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة. اعرفوها واكتبوا اسمها.",a:["مقص"],svg:SCISS,h:["بتقصوا بيها ورق","اسمها 3 حروف، أولها م"]},
+{id:"h-sh2",lv:"hard",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة بتشربوا فيها الشاي. اعرفوها واكتبوا اسمها.",a:["كوب","كوباية","كباية","مج","فنجان","كاس"],svg:MUG,h:["بتتمسك من العروة","أول حرف: ك"]},
+{id:"h-sh3",lv:"hard",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة. اعرفوها واكتبوا اسمها.",a:["شمسيه","شمسية","مظله","مظلة","مضله"],svg:UMB,h:["بتفتحوها لما الدنيا تمطر","أول حرف: ش"]},
+{id:"h-mi1",lv:"hard",ty:"mirror",t:"الكلمة دي مكتوبة زي ما بتظهر في المراية. اقروها واكتبوا اللي شفتوه (ممكن تمسكوا الموبايل قدام مراية).",a:["خزنه","خزنة"],svg:MIR("خزنة"),h:["اقروها من اليمين لليسار بالعكس","بتخبّوا فيها الحاجات الغالية"]},
+{id:"h-mi2",lv:"hard",ty:"mirror",t:"الكلمة دي مكتوبة زي ما بتظهر في المراية. اقروها واكتبوا اللي شفتوه.",a:["ذهب"],svg:MIR("ذهب"),h:["اقروها بالمقلوب","معدن غالي لونه أصفر"]},
+{id:"h-w1",lv:"hard",ty:"word",t:"أول حرف من كل إجابة بيكوّن كلمة. اكتبوا الكلمة.\n١) فاكهة صيفي كبيرة، خضرا من برّه وحمرا من جوّه\n٢) بيطلع من البقرة وبنشربه\n٣) حبوب بيضا بنطبخها ونسوّيها مع الملوخية",a:["بحر"],h:["الحروف: ب، ح، ر","اقرأوها بالترتيب"]},
+{id:"h-w2",lv:"hard",ty:"word",t:"أول حرف من كل إجابة بيكوّن كلمة. اكتبوا الكلمة.\n١) حيوان مفترس مخطط\n٢) بنتحط في الفازة وريحته حلوة\n٣) حبيبات صغيرة بنلاقيها على الشاطئ",a:["نور"],h:["الحروف: ن، و، ر","اللي بيطلع من الشمس"]},
+{id:"h-g1",lv:"hard",ty:"silent",gate:"silent",t:"🤫 الفريق كله يسكت 30 ثانية من غير أي صوت. الموقع بيسمع (لو سمحتوا بالمايك).\nبعدها هتظهر كلمة سرية، اكتبوها.",reveal:"هدوء",a:["هدوء"],h:["مفيش حاجة تتكتب غير بعد الصمت","الكلمة معناها سكوت"]},
+{id:"h-g2",lv:"hard",ty:"silent",gate:"silent",t:"🤫 اسكتوا 30 ثانية كلكم. أي صوت بيرجّع العدّاد من الأول.\nبعدها هتظهر كلمة سرية، اكتبوها.",reveal:"سكون",a:["سكون"],h:["الكلمة لسه مظهرتش","معناها: مفيش حركة ولا صوت"]},
+{id:"h-g3",lv:"hard",ty:"camera",gate:"cam",t:"📸 صوّروا بالكاميرا العادية حاجة حمرا في البيت. لما تخلصوا دوسوا تأكيد وهتظهر كلمة سرية.",reveal:"عدسة",a:["عدسه","عدسة"],h:["اللي بتصوروا بيه","الكلمة بتتعلق بالكاميرا"]},
+{id:"h-g4",lv:"hard",ty:"camera",gate:"cam",t:"📸 صوّروا سيلفي جماعي للفريق كله ووشوشكم مرعبة. لما تخلصوا دوسوا تأكيد وهتظهر كلمة سرية.",reveal:"ابتسامه",a:["ابتسامه","ابتسامة"],h:["تحت الصورة المرعبة","عكس الخوف"]},
+{id:"h-g5",lv:"hard",ty:"act",gate:"act",t:"🎬 مثّلوا مشهد 10 ثواني: كلكم أبطال أفلام بتهربوا من وحش (من غير جري، واتأكدوا إن المكان واسع ومفيش حاجة هتتكسر). صوّروه بالموبايل. لما تخلصوا دوسوا تأكيد وهتظهر كلمة سرية.",reveal:"مسرح",a:["مسرح"],h:["المكان اللي بيتمثل فيه","م _ _ ح"]},
+{id:"h-ink",lv:"hard",ty:"ink",setup:"اكتب كلمة «ورقة» بشمعة بيضا أو قلم شمع أبيض على ورقة بيضا (اضغط جامد). مش محتاج أي حرارة.",t:"الورقة اللي لقيتوها شكلها فاضية، بس فيها كلمة مخفية بالشمع.\nلوّنوا فوقها بخفة بقلم رصاص أو ألوان مائية والكلمة هتظهر. اكتبوها.",a:["ورقه","ورقة"],h:["اضغطوا بالقلم بخفة","الكلمة هي الورقة نفسها"]},
+{id:"h-steam",lv:"hard",ty:"steam",sp:1,loc:{room:"الحمام",place:"على مراية الحمام (كلمة مكتوبة بصابونة ناشفة)",find:"على حاجة بتشوفوا نفسكم فيها في الحمام، وهتحتاجوا تنفخوا عليها"},setup:"اكتب كلمة «بخار» على مراية الحمام بصابونة ناشفة، وامسحها بورق ناشف لحد ما تختفي. بتظهر لما حد ينفخ عليها بنفَسه. مفيش ميّة سخنة ولا نار.",t:"فيه كلمة مخفية على المراية اللي لقيتوها. انفخوا عليها بنفَسكم وهتظهر. اكتبوها.",a:["بخار"],h:["قربوا وشكم من المراية وانفخوا","الكلمة بتتكوّن من المية السخنة"]},
+{id:"h-ice",lv:"hard",ty:"ice",sp:1,loc:{room:"المطبخ (الفريزر)",place:"كيس زيب مقفول جوا كوباية صغيرة فيها ميّة متجمدة في الفريزر",find:"في مكان ساقع ومتجمد، وهيحتاج صبر وإيدين دافية"},setup:"حطوا الكارت في كيس زيب مقفول جوا كوباية صغيرة فيها ميّة، وفرّزوها من امبارح. اللاعبين يدوّبوه بإيديهم بس، من غير ميّة سخنة.",t:"الكارت كان متجمد، وإنتوا دوّبتوه بإيديكم!\nلغز: أنا ميّة لما أكون دافي، وحجر لما أكون ساقع. أنا إيه؟",a:["تلج","ثلج","جليد"],h:["بتحطوه في العصير","أول حرف: ت"]},
+{id:"h-book1",lv:"hard",ty:"book",sp:1,loc:{room:"الصالة (الرف)",place:"جوا كتاب سميك لونه غامق على رف واطي",find:"جوا أسمك كتاب لونه غامق على رف قريب من الأرض"},t:"مبروك لقيتوا الكتاب!\nاللغز: عدد أصابع إيديكم الاتنين ناقص 1، واضربوه في 2.\nإجابتكم رقم.",a:["18"],h:["10 − 1 = ؟","اضربوا الناتج في 2"]},
+{id:"h-book2",lv:"hard",ty:"book",sp:1,loc:{room:"أوضة المذاكرة",place:"جوا كراسة قديمة على المكتب",find:"جوا أقدم كراسة على المكتب في أوضة المذاكرة"},t:"أنا بدأت فاضية وبقيت مليانة. فيّا سطور بس مفيش فيّا صوت. بتكتبوا فيّا.\nأنا إيه؟",a:["كراسه","كراسة","دفتر","كتاب","نوته"],h:["بتاعة المذاكرة","أول حرف: ك"]},
+{id:"h-table",lv:"hard",ty:"table",sp:1,loc:{room:"السفرة",place:"ملزوق بشريط تحت ترابيزة السفرة (من تحت، من غير تسلق)",find:"تحت حاجة بتاكلوا عليها: انزلوا على الأرض وبصوا من تحت"},t:"الكارت ده كان متخبي تحت الترابيزة!\nلغز: عدد أرجل القطة × 2 + 1.\nإجابتكم رقم.",a:["9"],h:["القطة ليها 4 أرجل","4 × 2 + 1"]},
+/* ===== easy ===== */
+{id:"e-comb",lv:"easy",ty:"riddle",t:"أنا ليا أسنان كتير، بس مبعضش.\nبتستخدموني الصبح قدام المراية.\nأنا إيه؟",a:["مشط"],h:["بتسرّحوا بيا شعركم","أول حرف: م"]},
+{id:"e-rev",lv:"easy",ty:"word",t:"الكلمة دي مكتوبة بالعكس:\n\nريرس\n\nاقرأوها من الآخر للأول.",a:["سرير"],h:["ابدأوا من الحرف الأخير","بتنام عليه"]},
+{id:"e-bday",lv:"easy",ty:"song",t:"🎵 اضغطوا شغّل الأغنية. أغنية عيد الميلاد المشهورة. اكتبوا اسمها.",a:["عيدميلاد","هابيبيرثداي","happybirthday","كلسنهوانتطيب","عيدميلادسعيد"],mel:"bday",h:["بتتغنّى في التورتة","عيد _ _ _ _ _"]},
+{id:"e-key",lv:"easy",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة. اعرفوها واكتبوا اسمها.",a:["مفتاح"],svg:KEY,h:["بتفتحوا بيه الباب","أول حرف: م"]},
+{id:"e-fridge",lv:"easy",ty:"riddle",t:"أنا ليا باب، وجوايا نور،\nوببقى ساقع وبحفظ الأكل.\nأنا إيه؟",a:["ثلاجه","تلاجه"],h:["موجودة في المطبخ","بتلاقوا فيها العصير"]},
+{id:"e-seq",lv:"easy",ty:"count",t:"كمّلوا السلسلة:\n\n2 - 4 - 6 - 8 - ؟\n\nإجابتكم رقم.",a:["10"],h:["كل مرة بنزيد 2","8 + 2"]},
+{id:"e-sun",lv:"easy",ty:"riddle",t:"بطلع الصبح وبدفّي الدنيا، وبختفي بالليل.\nأنا إيه؟",a:["شمس","الشمس"],h:["بتشوفوها في السما","أول حرف: ش"]},
+{id:"e-mug",lv:"easy",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة بتشربوا فيها. اعرفوها واكتبوا اسمها.",a:["كوب","كوباية","كباية","مج","فنجان"],svg:MUG,h:["بتتمسك من العروة","أول حرف: ك"]},
+{id:"e-twinkle",lv:"easy",ty:"song",t:"🎵 اضغطوا شغّل الأغنية. أغنية أطفال عن نجمة صغيرة بتلمع. اكتبوا اسمها (بالإنجليزي أو العربي).",a:["twinkletwinklelittlestar","twinkletwinkle","twinkle","نجمهنجمه","نجمه","نجمه صغيره","توينكل"],mel:"twinkle",h:["Twinkle ...","بتلمع بالليل"]},
+{id:"e-ana",lv:"easy",ty:"word",t:"رتّبوا الحروف دي تطلع حاجة بتكتبوا بيها:\n\nم   ق   ل",a:["قلم"],h:["بتمسكوه في إيدكم","أول حرف: ق"]},
+{id:"e-m",lv:"easy",ty:"count",t:"5 + 4 = ؟\nإجابتكم رقم.",a:["9"],h:["5 وبعدين 4 تانيين","اعدّوا على صوابعكم"]}
+];
+const BONUSES=[
+{id:"b-cam1",k:"cam",t:"📸 بالكاميرا العادية صوّروا 3 حاجات في البيت: حاجة زرقا، حاجة مدورة، وحاجة بتتفتح وتتقفل. لما تخلصوا دوسوا تأكيد.",e:"📸 بالكاميرا العادية صوّروا حاجة لونها أزرق في البيت. لما تخلصوا دوسوا تأكيد."},
+{id:"b-cam2",k:"cam",t:"📸 صوّروا بالكاميرا العادية 3 حاجات في البيت بيبدأ اسمهم بحرف الميم. لما تخلصوا دوسوا تأكيد.",e:"📸 صوّروا بالكاميرا العادية أي حاجة ليها عجل أو رجل. لما تخلصوا دوسوا تأكيد."},
+{id:"b-silent",k:"silent",t:"🤫 الفريق كله يسكت 30 ثانية من غير أي صوت. الموقع بيسمع (لو سمحتوا بالمايك)، ولو في صوت العدّاد بيرجع من الأول."},
+{id:"b-mir1",k:"mirror",t:"🪞 الكلمة دي مكتوبة بالمقلوب. شوفوها في مراية واكتبوها.",a:["تعاون"],m:"تعاون"},
+{id:"b-mir2",k:"mirror",t:"🪞 الكلمة دي مكتوبة بالمقلوب. شوفوها في مراية واكتبوها.",a:["فريق"],m:"فريق"},
+{id:"b-act1",k:"act",t:"🎬 مثّلوا مشهد 10 ثواني: لصوص بيحاولوا يفتحوا الكنز على أطراف صوابعهم من غير صوت. صوّروه فيديو بالموبايل. اتأكدوا إن المكان واسع ومفيش حاجة هتتكسر. دوسوا تأكيد لما تخلصوا."},
+{id:"b-act2",k:"act",t:"🎬 مثّلوا مشهد 10 ثواني: كلكم روبوتات بتنضّف البيت بحركات بطيئة. صوّروه فيديو بالموبايل. اتأكدوا إن المكان واسع ومفيش حاجة هتتكسر. دوسوا تأكيد لما تخلصوا."},
+{id:"b-cross1",k:"cross",t:"🧩 كلمات متقاطعة مصغّرة. حلّوا الكلمات التلاتة، وحرف العمود الملون يكوّن كلمة. اكتبوا الكلمة.\n١) فاكهة بتتعمل منها عصير وزبيب\n٢) وقت صلاة قبل الشروق\n٣) بيطلع بالليل وبيكبر ويصغر",a:["نجم"],cross:["عنب","فجر","قمر"]},
+{id:"b-cross2",k:"cross",t:"🧩 كلمات متقاطعة مصغّرة. حلّوا الكلمات التلاتة، وحرف العمود الملون يكوّن كلمة. اكتبوا الكلمة.\n١) عكس الغنى\n٢) حبيبات صغيرة على الشاطئ\n٣) حيوان بيقلّد اللي قدامه",a:["قمر"],cross:["فقر","رمل","قرد"]}
+];
+const MSG=["مش دي، بس قريبين 🙂","لأ، فكّروا تاني بهدوء 🤔","تقريبًا! راجعوا الكارت مرة كمان","بتحاولوا حلو، كمّلوا 💪"];
+let mode="hard",cur=-1,solved=[],ul=[],hints=[0,0,0,0,0],bdone=[0,0,0,0,0],log=[],hintsUsed=0,mist=0,start=0,pen=0,over=false,tick=null,mi=0,PZ=[],BZ=[],TOTAL=45*60,FINAL="";
+function norm(s){
+ s=String(s).replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s+/g,"").toLowerCase();
+ if(s.startsWith("ال")&&s.length>3)s=s.slice(2);return s;
+}
+function digitOf(a){const n=norm(a);if(/^\d+$/.test(n))return parseInt(n,10)%10;let s=0;[...n].forEach((c,i)=>{s+=c.codePointAt(0)*(i+3)});return s%10}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* ---------- a game = 5 random puzzles + 5 random bonuses ---------- */
+function newGame(m,ids){
+ mode=m;const pool=BANK.filter(p=>p.lv==m);
+ let seen=(cfg.seen[m]||[]).filter(x=>pool.some(p=>p.id==x));
+ let cand=pool.filter(p=>!seen.includes(p.id));
+ if(cand.length<5){seen=[];cand=pool}
+ let pick=[];
+ if(ids){pick=ids.map(i=>BANK.find(p=>p.id==i))}
+ else{
+  cand=shuf(cand);const ty={};
+  cand.forEach(p=>{if(pick.length<5&&!ty[p.ty]){ty[p.ty]=1;pick.push(p)}});
+  cand.forEach(p=>{if(pick.length<5&&!pick.includes(p))pick.push(p)});
+  const k=pick.findIndex(p=>!p.sp&&!p.dep);
+  if(k>0){const t=pick[0];pick[0]=pick[k];pick[k]=t}
+ }
+ let bz=[];
+ if(ids&&ids.bz)bz=ids.bz;else{const ks={};shuf(BONUSES).forEach(b=>{if(!ks[b.k]){ks[b.k]=1;bz.push(b.id)}});bz=shuf(bz)}
+ cfg.g={mode:m,ids:pick.map(p=>p.id),bz:bz,pl:shuf([...GEN.keys()])};
+ if(!ids)cfg.seen[m]=seen.concat(cfg.g.ids);
+ save();
+}
+function gameNo(){const s=cfg.g.ids.join("|");let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%9000;return 1000+h}
+function build(){
+ if(!cfg.g||cfg.g.mode!=mode||cfg.g.ids.length!=5||cfg.g.ids.some(i=>!BANK.find(p=>p.id==i)))newGame(mode);
+ const L=[];let prev=0,gi=0;
+ cfg.g.ids.forEach((id,i)=>{
+  const b=BANK.find(p=>p.id==id);let o=Object.assign({},b);
+  if(b.f)Object.assign(o,b.f(prev));
+  const c=cfg.custom.find(c=>c.slot==i+1);
+  if(c)o=Object.assign({id:"c"+(i+1),ty:"riddle"},{t:c.t,a:c.a,h:c.h?[c.h]:[],custom:true,custom1:1});
+  let loc;
+  if(i==0)loc={room:"مع الفريق من الأول",place:"اتسلّمه للمحقق في الأول",find:""};
+  else if(o.loc)loc=Object.assign({},o.loc);
+  else loc=Object.assign({},GEN[cfg.g.pl[gi++%GEN.length]]);
+  if(i>0&&o.loc==null&&false)gi++;
+  const ov=cfg.ov[o.id];if(ov&&i>0)loc=Object.assign(loc,ov);
+  o.loc=loc;o.d=digitOf(o.a[0]);prev=o.d;L.push(o);
+ });
+ return L;
+}
+function bonusList(){return (cfg.g.bz||[]).map(id=>BONUSES.find(b=>b.id==id)).filter(Boolean).map(b=>Object.assign({},b,{t:(mode=="easy"&&b.e)?b.e:b.t}))}
+function fmt(sec){const a=Math.abs(sec),m=Math.floor(a/60),s=a%60;return (sec<0?"+":"")+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function show(id){["s-setup","s-cards","s-story","s-game","s-win"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function nameList(){return cfg.names.split(/[,،]/).map(s=>s.trim()).filter(Boolean)}
+function who(r){return cfg.roleOf[r]||""}
+function finderDef(i){const n=nameList();return who(1)||(n.length?n[i%n.length]:"")}
+function solverDef(i){const n=nameList();return who(2)||(n.length?n[(i+1)%n.length]:"")}
+function roleLine(i){const f=finderDef(i),s=solverDef(i);return f&&s?"🔎 تدوّر: "+f+" · 🧠 تحل: "+s:"🔎 واحدة تدوّر على الكارت · 🧠 واحدة غيرها تحل"}
+/* ---------- sound ---------- */
+let ac=null,mOn=true,mt=null,drone=null,playing=false;
+function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state=="suspended")ac.resume();return ac}
+function tone(f,d,type,v,delay){const a=ctx();if(!a)return;const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function cue(k){if(!mOn)return;({ok:()=>[523,659,784].forEach((f,i)=>tone(f,.25,"triangle",.18,i*.1)),bad:()=>{tone(150,.35,"sawtooth",.12);tone(140,.35,"square",.06,.05)},hint:()=>{tone(400,.2,"sine",.15);tone(300,.3,"sine",.15,.15)},bonus:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.2,"square",.08,i*.08)),win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.35,"triangle",.2,i*.14)),end:()=>[300,250,200,150].forEach((f,i)=>tone(f,.5,"sawtooth",.12,i*.3))}[k]||(()=>{}))()}
+function duck(on){playing=on;if(drone)drone.g.gain.value=on?0:.05}
+function startMusic(){stopMusic();const a=ctx();if(!a||!mOn)return;
+ const g=a.createGain();g.gain.value=.05;g.connect(a.destination);
+ const o1=a.createOscillator(),o2=a.createOscillator();o1.type="sawtooth";o2.type="sawtooth";o1.frequency.value=55;o2.frequency.value=58.3;
+ const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=180;o1.connect(f);o2.connect(f);f.connect(g);o1.start();o2.start();drone={o1,o2,g};
+ const beat=()=>{if(!mOn||!drone)return;if(!playing){tone(60,.18,"sine",.35);tone(60,.18,"sine",.25,.22)}
+  mt=setTimeout(beat,remain()<=300?550:1100)};beat()}
+function stopMusic(){clearTimeout(mt);if(drone){try{drone.o1.stop();drone.o2.stop()}catch(e){}drone=null}}
+function playMel(m){if(!ctx())return;let t=0,tot=0;duck(true);MEL[m].forEach(([f,d])=>{tone(f,d*1.1,"triangle",.3,t);t+=d;tot=t});setTimeout(()=>duck(false),tot*1000+400)}
+/* ---------- setup ui ---------- */
+function applyNight(){document.body.classList.toggle("night",!!cfg.night);save()}
+function setMode(m){newGame(m);[...$("seg").children].forEach(b=>b.classList.toggle("on",b.dataset.v==m));renderAll()}
+function renderRoles(){
+ const n=nameList();let h="";
+ if(n.length)ROLES.forEach((r,i)=>{h+="<div style='margin:4px 0'>"+r[0]+"<select data-r='"+i+"'><option value=''>--</option>"+n.map(x=>"<option"+(cfg.roleOf[i]==x?" selected":"")+">"+esc(x)+"</option>").join("")+"</select></div>"});
+ $("rolesel").innerHTML=h;
+ $("rolesel").querySelectorAll("select").forEach(s=>s.onchange=()=>{cfg.roleOf[+s.dataset.r]=s.value;save();renderRoleJobs();renderCards()});
+ renderRoleJobs();
+}
+function renderRoleJobs(){
+ const h=ROLES.map((r,i)=>"<div><b>"+r[0]+(who(i)?" — "+esc(who(i)):"")+"</b><br>"+r[1]+"</div>").join("");
+ $("rolejobs").innerHTML=h;$("rolejobs2").innerHTML=h;
+}
+function renderGameInfo(){
+ const pl=build();
+ $("gameinfo").innerHTML="<div style='font-size:22px;font-weight:800'>لعبة رقم "+gameNo()+"</div><p class='note'>"+(mode=="hard"?"صعب":"أسهل")+" · "+pl.map(p=>TY[p.ty]||"لغز").join(" ← ")+"</p><p class='note'>الألغاز بتتغير في كل لعبة جديدة، والكود السري كمان بيتغير. بعد ما تدوسوا \"لعبة جديدة\" لازم تجهزوا الكروت من جديد (مكان التخبية بيتغير).</p>";
+}
+function renderAnswers(){
+ const pl=build(),bz=bonusList();
+ let h="<h3>اللعبة رقم "+gameNo()+" ("+(mode=="hard"?"صعب":"أسهل")+")</h3><table class='tbl'>";
+ pl.forEach((p,i)=>h+="<tr><td>"+(i+1)+"</td><td>"+esc(TY[p.ty]||"لغز")+"</td><td>"+esc(p.a[0])+"</td><td>رقم: "+p.d+"</td></tr>");h+="</table>";
+ h+="<h3>البونص</h3><table class='tbl'>"+bz.map((b,i)=>"<tr><td>"+(i+1)+"</td><td>"+esc(b.t.split("\n")[0].slice(0,28))+"</td><td>"+(b.a?esc(b.a[0]):"تأكيد بالشرف")+"</td></tr>").join("")+"</table>";
+ h+="<p>الكود النهائي بترتيب الكروت: <b style='direction:ltr;display:inline-block'>"+pl.map(p=>p.d).join("")+"</b></p>";$("answers").innerHTML=h;
+ const sp=pl.map((p,i)=>p.setup?"<li><b>كارت "+(i+1)+" ("+esc(TY[p.ty])+"):</b> "+esc(p.setup)+"</li>":"").join("");
+ $("specials").innerHTML=sp?"<ul>"+sp+"</ul><p class='note'>كله آمن: مفيش نار ولا تسلق ولا حاجة تتكسر.</p>":"<p class='note'>مفيش تجهيزات خاصة في اللعبة دي، بس خبّوا الكروت.</p>";
+}
+function cardHTML(p,i,pl){
+ const nx=pl[i+1];
+ return "<div class='pcard'><div class='n'>كارت رقم "+(i+1)+" من 5</div><div class='r'>"+esc(roleLine(i))+"</div><div class='t'></div>"+(p.svg?"<div class='svgbox' style='background:#fff'>"+p.svg+"</div>":"")+(p.mel?"<div class='n'>🎵 الأغنية بتتشغّل من الموقع</div>":"")+(p.gate?"<div class='n'>🔓 الكلمة السرية بتظهر في الموقع</div>":"")+"<div class='r' style='margin-top:8px'>🧭 "+esc(nx?"الكارت "+(i+2)+": "+nx.loc.find:"الصندوق: الفاتحة هي اللي تفتحه بالكود")+"</div></div>";
+}
+function renderCards(){
+ const pl=build();let h="",pr="";
+ pl.forEach((p,i)=>{
+  h+=cardHTML(p,i,pl)+(p.setup?"<div class='hint'>🛠️ تجهيز خاص: "+esc(p.setup)+"</div>":"");
+  if(i>0&&!p.custom)h+="<div class='hp'><label>غرفة:</label><input type='text' data-k='room' data-i='"+i+"' value='"+esc(p.loc.room)+"'><label>مكان:</label><input type='text' data-k='place' data-i='"+i+"' value='"+esc(p.loc.place)+"'></div><div class='hp'><label>وصف الكارت ده في الكارت اللي قبله:</label><input type='text' data-k='find' data-i='"+i+"' value='"+esc(p.loc.find)+"'></div>";
+  else if(i==0)h+="<div class='hint'>الكارت 1 يتسلّم للمحقق في الأول.</div>";
+  pr+=cardHTML(p,i,pl);
+ });
+ $("cardlist").innerHTML=h;
+ $("printcards").innerHTML=pr+sheetHTML(pl);
+ [$("cardlist"),$("printcards")].forEach(c=>c.querySelectorAll(".t").forEach((e,i)=>e.textContent=pl[i].t));
+ $("cardlist").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{const p=pl[+inp.dataset.i];cfg.ov[p.id]=cfg.ov[p.id]||{};cfg.ov[p.id][inp.dataset.k]=inp.value;save()});
+}
+function sheetHTML(pl){
+ const bz=bonusList();
+ let h="<div class='sheet'><h2>ورقة المنظِّم والإجابات (للمنظِّم بس) - لعبة رقم "+gameNo()+"</h2><p>القصة: كنز العيلة مقفول في صندوق، والكود 5 أرقام. الوقت: "+cfg.tmin+" دقيقة. تلميح = -3 دقايق (اتنين بالكتير لكل لغز). إجابة غلط = -1 دقيقة. كل بونص = +2 دقيقة. اكتبوا الوقت على ساعة أو تايمر تاني.</p><table><tr><th>كارت</th><th>مكان التخبية</th><th>الإجابة</th><th>الرقم</th></tr>";
+ pl.forEach((p,i)=>h+="<tr><td>"+(i+1)+"</td><td>"+esc(p.loc.room+" - "+p.loc.place)+"</td><td>"+esc(p.a[0])+"</td><td>"+p.d+"</td></tr>");
+ h+="</table><p><b>الكود:</b> "+pl.map(p=>p.d).join("")+" (بترتيب الكروت من 1 إلى 5)</p>"+pl.map((p,i)=>p.setup?"<p>تجهيز كارت "+(i+1)+": "+esc(p.setup)+"</p>":"").join("")+"<p>للأغنية والظل: بدون موبايل، المنظِّم يغنّي المقطع أو يرسم الظل على ورقة. البونص: "+bz.map((b,i)=>(i+1)+") "+esc(b.t.split("\n")[0])).join(" · ")+"</p><p>الأدوار: "+ROLES.map((r,i)=>r[0]+(who(i)?" ("+esc(who(i))+")":"")+": "+r[1]).join(" | ")+"</p></div>";
+ return h;
+}
+function renderCustom(){
+ $("cuList").innerHTML=cfg.custom.map((c,i)=>"<div class='hint'>كارت "+c.slot+": "+esc(c.t.slice(0,40))+" <button class='sec' data-d='"+i+"' style='padding:4px 10px'>حذف</button></div>").join("");
+ $("cuList").querySelectorAll("button").forEach(b=>b.onclick=()=>{cfg.custom.splice(+b.dataset.d,1);save();renderCustom();renderAll()});
+}
+$("cuAdd").onclick=()=>{
+ const s=+$("cuSlot").value,t=$("cuText").value.trim(),a=$("cuAns").value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+ if(!(s>=1&&s<=5)||!t||!a.length){$("cuMsg").textContent="اكتبوا رقم الكارت (1-5) والنص والإجابة";$("cuMsg").className="msg bad";return}
+ cfg.custom=cfg.custom.filter(c=>c.slot!=s);cfg.custom.push({slot:s,t:t,a:a,h:$("cuHint").value.trim()});save();
+ ["cuSlot","cuText","cuAns","cuHint"].forEach(i=>$(i).value="");$("cuMsg").textContent="اتحفظ ✅";$("cuMsg").className="msg ok";renderCustom();renderAll();
+};
+function calib(){
+ const C=parseInt($("cC").value),K=parseInt($("cK").value),W=parseInt($("cW").value),D=parseInt($("cD").value);
+ if(C>=1&&K>=0&&C*2-K>0&&W>=1&&D>=1){cfg.C=C;cfg.K=K;cfg.W=W;cfg.D=D;save();$("cmsg").textContent="تمام، اتسجّل ✅ (الإجابات بتتحدّث لوحدها)";$("cmsg").className="msg ok"}
+ else{$("cmsg").textContent="الأرقام مش مظبوطة (الكراسي × 2 لازم تبقى أكبر من المخدات، والشبابيك والأبواب 1 على الأقل)";$("cmsg").className="msg bad"}
+ renderAll();
+}
+["cC","cK","cW","cD"].forEach(i=>$(i).oninput=calib);
+$("names").oninput=()=>{cfg.names=$("names").value;save();renderRoles();renderCards()};
+function renderAll(){renderGameInfo();renderAnswers();renderCards()}
+/* ---------- game ---------- */
+function remain(){return TOTAL-Math.floor((Date.now()-start)/1000)-pen}
+function upd(){
+ const r=remain();$("timer").textContent=fmt(r);$("timer").classList.toggle("low",r<=300);
+ $("timemsg").textContent=r<0?"عدّى الوقت، كمّلوا براحتكم":(r<=300?"باقي أقل من 5 دقايق!":"");
+ if(r<=0&&!over&&$("timeup").classList.contains("hide")&&!$("s-game").classList.contains("hide")){$("timeup").classList.remove("hide");cue("end");stopMusic()}
+}
+function stats(){$("stH").textContent=hintsUsed+"/"+(mode=="hard"?4:8);$("stM").textContent=mist;$("stL").textContent=solved.filter(x=>!x).length}
+function drawGame(){
+ $("code").innerHTML=PZ.map((p,i)=>"<span class='"+(solved[i]?"open":"")+"'>"+(solved[i]?p.d:"؟")+"</span>").join("");
+ $("map").innerHTML="";
+ for(let i=0;i<5;i++){const b=document.createElement("div");b.className="room"+(solved[i]?" done":"")+(i==cur?" cur":"");
+  b.innerHTML=esc(PZ[i].loc.room)+"<b>"+(solved[i]?"✓":"كارت "+(i+1))+"</b>";b.onclick=()=>openP(i);$("map").appendChild(b)}
+ $("final").classList.toggle("hide",!solved.every(Boolean));stats();
+}
+function fillSel(sel,def){const n=nameList();sel.innerHTML=n.map(x=>"<option"+(x==def?" selected":"")+">"+esc(x)+"</option>").join("");$("credit").classList.toggle("hide",!n.length)}
+function locked(i){return PZ[i].gate&&!ul[i]}
+function refreshText(){
+ const p=PZ[cur];$("ptext").textContent=p.t+(p.gate&&ul[cur]?"\n\n🔓 الكلمة السرية ظهرت: "+p.reveal:"");
+ $("ans").disabled=solved[cur]||locked(cur);$("b-check").disabled=solved[cur]||locked(cur);
+ $("ans").placeholder=locked(cur)?"اتحدّوا الأول 🔒":"اكتبوا الإجابة";
+}
+function renderGate(){
+ const p=PZ[cur],box=$("gateBox");
+ if(!p.gate||ul[cur]){box.classList.add("hide");box.innerHTML="";return}
+ box.classList.remove("hide");
+ const unlock=()=>{ul[cur]=true;cue("bonus");refreshText();renderGate()};
+ let h="<b>🔒 اللغز ده بيتفتح بعد التحدي</b><div class='msg' id='gFb'></div>";
+ if(p.gate=="silent")h+="<button id='gGo'>ابدأوا الصمت 🤫</button>";
+ else if(p.gate=="act")h+="<button class='sec' id='gT'>عدّاد 10 ثواني ⏱️</button> <button id='gGo'>مثّلنا وصوّرنا ✅</button>";
+ else h+="<button id='gGo'>صوّرنا ✅</button>";
+ box.innerHTML=h;const go=$("gGo");
+ if(p.gate=="silent")go.onclick=()=>startSilence($("gFb"),go,unlock);
+ else if(p.gate=="act"){$("gT").onclick=()=>{let n=10;$("gFb").textContent="ابدأوا! "+n;const iv=setInterval(()=>{n--;$("gFb").textContent=n>0?n:"وقف ✋";if(n<=0)clearInterval(iv)},1000)};go.onclick=unlock}
+ else go.onclick=unlock;
+}
+function openP(i){
+ stopMic();cur=i;$("panel").classList.remove("hide");$("ptitle").textContent="الكارت رقم "+(i+1);$("roles").textContent=roleLine(i);
+ const p=PZ[i];$("audioBox").classList.toggle("hide",!p.mel);
+ $("svgBox").classList.toggle("hide",!p.svg);$("svgBox").innerHTML=p.svg||"";
+ fillSel($("selF"),finderDef(i));fillSel($("selS"),solverDef(i));
+ $("ans").value="";$("fb").textContent="";$("fb").className="msg";
+ if(solved[i]){$("fb").textContent="اتحل ✅ الرقم: "+p.d;$("fb").className="msg ok"}
+ refreshText();renderGate();renderHints();renderBonus();drawGame();$("panel").scrollIntoView({behavior:"smooth"});
+}
+function renderHints(){
+ const n=hints[cur],hs=PZ[cur].h,max=mode=="hard"?4:8;
+ $("hints").innerHTML=hs.slice(0,n).map(h=>"<div class='hint'>💡 "+esc(h)+"</div>").join("");
+ $("b-hint").disabled=n>=Math.min(2,hs.length)||solved[cur]||hintsUsed>=max;
+}
+function wrong(el){mist++;pen+=MPEN;el.textContent=MSG[mi++%MSG.length]+" (-1 دقيقة)";el.className="msg bad";cue("bad");stats();upd()}
+function gotBonus(){bdone[cur]=1;pen-=BON;cue("bonus");upd();renderBonus()}
+/* bonus */
+let micS=null,micT=null;
+function stopMic(){clearInterval(micT);micT=null;if(micS){micS.getTracks().forEach(t=>t.stop());micS=null}duck(false)}
+function renderBonus(){
+ const b=BZ[cur],box=$("bonusBox");
+ if(bdone[cur]){box.innerHTML="<b>🎁 البونص اتحسب ✅ (+دقيقتين)</b>";return}
+ let h="<b>🎁 بونص اختياري (+دقيقتين)</b><div class='puz'></div>";
+ if(b.k=="mirror")h+="<div class='mir'>"+esc(b.m)+"</div>";
+ if(b.k=="cross"){h+="<div class='xw'>"+b.cross.map(w=>"<div>"+[...w].map((c,j)=>"<span"+(j==1?" class='k'":"")+"></span>").join("")+"</div>").join("")+"</div>"}
+ if(b.k=="mirror"||b.k=="cross")h+="<input type='text' id='bAns' placeholder='الإجابة'><div class='msg' id='bFb'></div><button id='bGo'>تأكيد</button>";
+ else if(b.k=="silent")h+="<div class='msg' id='bFb'></div><button id='bGo'>ابدأوا الصمت 🤫</button>";
+ else if(b.k=="act")h+="<div class='msg' id='bFb'></div><button class='sec' id='bT'>عدّاد 10 ثواني ⏱️</button> <button id='bGo'>صوّرنا ✅</button>";
+ else h+="<button id='bGo'>صوّرنا ✅</button>";
+ box.innerHTML=h;box.querySelector(".puz").textContent=b.t;
+ const go=$("bGo");
+ if(b.k=="mirror"||b.k=="cross")go.onclick=()=>{if(b.a.map(norm).includes(norm($("bAns").value)))gotBonus();else{$("bFb").textContent="لسه، حاولوا تاني 🙂";$("bFb").className="msg bad"}};
+ else if(b.k=="silent")go.onclick=()=>startSilence($("bFb"),go,gotBonus);
+ else if(b.k=="act"){$("bT").onclick=()=>{let n=10;$("bFb").textContent="ابدأوا! "+n;const iv=setInterval(()=>{n--;$("bFb").textContent=n>0?n:"وقف ✋";if(n<=0)clearInterval(iv)},1000)};go.onclick=gotBonus}
+ else go.onclick=gotBonus;
+}
+async function startSilence(fb,btn,done){
+ let secs=0;
+ const manual=(why)=>{fb.textContent=why+" كلكم تحلفوا بالشرف إنكم هتسكتوا 30 ثانية. الوقت ماشي...";let n=30;const iv=setInterval(()=>{n--;fb.textContent="اسكتوا... "+n;if(n<=0){clearInterval(iv);fb.textContent="خلصتوا الـ30 ثانية بالشرف 🎉";btn.textContent="أكّدوا بالشرف ✅";btn.disabled=false;btn.onclick=done}},1000);btn.disabled=true};
+ try{
+  const a=ctx();micS=await navigator.mediaDevices.getUserMedia({audio:true});
+  const an=a.createAnalyser();an.fftSize=1024;a.createMediaStreamSource(micS).connect(an);const buf=new Uint8Array(an.fftSize);
+  duck(true);btn.disabled=true;fb.textContent="اسكتوا... 30";
+  micT=setInterval(()=>{an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));
+   if(m>14)secs=0;else secs+=.1;
+   fb.textContent=secs>=30?"":"اسكتوا... "+Math.max(0,Math.ceil(30-secs));
+   if(secs>=30){stopMic();fb.textContent="30 ثانية صمت! 🎉";done()}},100);
+ }catch(e){stopMic();manual("المايك مش متاح.")}
+}
+/* actions */
+function begin(){
+ TOTAL=cfg.tmin*60;PZ=build();BZ=bonusList();FINAL=PZ.map(p=>p.d).join("");solved=[0,0,0,0,0].map(()=>false);ul=[0,0,0,0,0].map(()=>false);hints=[0,0,0,0,0];bdone=[0,0,0,0,0];log=[];hintsUsed=0;mist=0;pen=0;over=false;cur=-1;
+ $("panel").classList.add("hide");$("timeup").classList.add("hide");$("fin").value="";$("finfb").textContent="";
+ start=Date.now();drawGame();show("s-game");clearInterval(tick);tick=setInterval(upd,250);upd();ctx();startMusic();
+}
+$("b-check").onclick=()=>{
+ const v=norm($("ans").value);if(!v)return;
+ if(PZ[cur].a.map(norm).includes(v)){
+  solved[cur]=true;log.push({i:cur,f:nameList().length?$("selF").value:"",s:nameList().length?$("selS").value:""});
+  $("fb").textContent="صح! 🎉 الرقم السري: "+PZ[cur].d;$("fb").className="msg ok";
+  $("ans").disabled=true;$("b-check").disabled=true;$("b-hint").disabled=true;cue("ok");drawGame();
+ }else wrong($("fb"));
+};
+$("ans").addEventListener("keydown",e=>{if(e.key==="Enter")$("b-check").click()});
+$("b-hint").onclick=()=>{hints[cur]++;hintsUsed++;pen+=HPEN;cue("hint");renderHints();stats();upd()};
+$("b-play").onclick=()=>playMel(PZ[cur].mel);
+function topOf(key){
+ const c={};log.forEach(l=>{if(l[key])c[l[key]]=(c[l[key]]||0)+1});
+ const m=Math.max(0,...Object.values(c));if(!m)return "";
+ return Object.keys(c).filter(k=>c[k]==m).join(" و ")+" ("+m+")";
+}
+$("b-final").onclick=()=>{
+ if(norm($("fin").value)===FINAL){
+  stopMic();clearInterval(tick);stopMusic();const el=Math.floor((Date.now()-start)/1000)+pen;
+  const k=cfg.g.ids.join("|")+"|"+cfg.tmin,prev=cfg.best[k],rec=prev==null||el<prev;if(rec)cfg.best[k]=el;
+  const km=mode+cfg.tmin,pm=cfg.bestM[km],recM=pm==null||el<pm;if(recM)cfg.bestM[km]=el;cfg.games=(cfg.games||0)+1;save();
+  $("wtime").textContent=fmt(el);$("wbest").textContent=fmt(cfg.best[k]);$("wbm").textContent="لعبة رقم "+gameNo();
+  $("wbest2").textContent=fmt(cfg.bestM[km]);$("wbm2").textContent=(mode=="hard"?"صعب":"أسهل")+" "+cfg.tmin+" د";$("wgames").textContent=cfg.games;
+  $("whints").textContent=hintsUsed+(hintsUsed?" (+"+hintsUsed*3+" د)":"");$("wmist").textContent=mist+(mist?" (+"+mist+" د)":"");
+  const nb=bdone.filter(Boolean).length;$("wbon").textContent=nb+(nb?" (-"+nb*2+" د)":"");
+  $("wmode").textContent=mode=="hard"?"صعب":"أسهل";
+  $("wnote").textContent=(prev==null?"أول مرة تحلّوا اللعبة دي. ":(rec?"رقم قياسي جديد في اللعبة دي! ":""))+(el<=TOTAL?"خلصتوا قبل الوقت!":"عدّيتوا الوقت، بس فتحتوه في الآخر 👏");$("wnote").className="msg ok";
+  const a=topOf("s"),b=topOf("f");
+  $("wstats").innerHTML=a?"<h2>🏅 النجوم</h2><p>أكتر واحدة حلّت: <b>"+esc(a)+"</b></p><p>أكتر واحدة لاقت الكروت: <b>"+esc(b)+"</b></p>":"<p class='note'>اكتبوا أسماء اللاعبات قبل اللعب عشان تظهر الإحصائيات.</p>";
+  cue("win");show("s-win");
+ }else{wrong($("finfb"))}
+};
+$("seg").onclick=e=>{if(e.target.dataset.v)setMode(e.target.dataset.v)};
+$("tseg").onclick=e=>{const m=+e.target.dataset.m;if(!m)return;cfg.tmin=m;save();[...$("tseg").children].forEach(b=>b.classList.toggle("on",+b.dataset.m==m));renderCards()};
+$("b-cards").onclick=()=>{renderCards();show("s-cards")};
+$("b-paper").onclick=()=>{renderCards();window.print()};
+$("b-back").onclick=()=>show("s-setup");
+$("b-print").onclick=()=>window.print();
+$("b-start").onclick=()=>{ctx();$("stTime").textContent=cfg.tmin;show("s-story")};
+$("b-go").onclick=begin;
+$("b-new").onclick=()=>{newGame(mode);renderAll();$("newmsg").textContent="اتجهزت لعبة جديدة بألغاز مختلفة وكود جديد ✅";$("newmsg").className="msg ok"};
+$("b-over").onclick=()=>{over=true;$("timeup").classList.add("hide");startMusic()};
+$("b-quit").onclick=()=>{clearInterval(tick);stopMusic();$("timeup").classList.add("hide");show("s-setup")};
+$("b-again").onclick=()=>{newGame(mode);renderAll();$("newmsg").textContent="لعبة جديدة جاهزة 🎲 ألغاز مختلفة وكود جديد. جهّزوا الكروت الجديدة وخبّوها.";$("newmsg").className="msg ok";show("s-setup")};
+$("b-music").onclick=()=>{mOn=!mOn;$("b-music").textContent=mOn?"🔊 صوت":"🔇 صامت";if(mOn)startMusic();else stopMusic()};
+const tn=()=>{cfg.night=!cfg.night;applyNight()};$("b-night").onclick=tn;$("b-night2").onclick=tn;
+$("cC").value=cfg.C;$("cK").value=cfg.K;$("cW").value=cfg.W;$("cD").value=cfg.D;$("names").value=cfg.names;
+[...$("tseg").children].forEach(b=>b.classList.toggle("on",+b.dataset.m==cfg.tmin));
+if(cfg.g&&cfg.g.mode)mode=cfg.g.mode;
+[...$("seg").children].forEach(b=>b.classList.toggle("on",b.dataset.v==mode));
+applyNight();renderCustom();renderRoles();renderAll();
+if(location.hash.startsWith("#demo")){cfg.names="نادية، رغد، سلمى، هدى";cfg.roleOf=["نادية","رغد","سلمى","هدى"];$("names").value=cfg.names;
+ const m=location.hash.match(/ids=([\w,-]+)/);const bm=location.hash.match(/bz=([\w,-]+)/);
+ if(m){const ids=m[1].split(",");ids.bz=bm?bm[1].split(","):null;newGame(ids[0].startsWith("e-")?"easy":"hard",ids);[...$("seg").children].forEach(b=>b.classList.toggle("on",b.dataset.v==mode))}
+ renderRoles();renderAll();
+ const h=location.hash.split("&")[0].split("?")[0];
+ const sel=location.hash.match(/open=(\d)/);
+ if(h=="#demo-game"||h=="#demo-bonus"||h=="#demo-night"||h=="#demo-win"||h=="#demo-setup2"){begin();solved[0]=true;log.push({i:0,f:"رغد",s:"سلمى"});drawGame();openP(sel?+sel[1]:(h=="#demo-bonus"?3:2));if(h=="#demo-night"){cfg.night=true;applyNight()}if(h=="#demo-win"){$("fin").value=FINAL;solved=[true,true,true,true,true];$("b-final").click()}}
+ if(h=="#demo-cards")show("s-cards")}
+</script>
+</body>
+    </html>
